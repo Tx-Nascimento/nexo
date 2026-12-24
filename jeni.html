@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eu sou bom</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#fff8e9;color:#352d29;font:18px system-ui,sans-serif}
+main {width:min(90%,460px);text-align:center;background:#fffdf8;padding:34px 18px 42px;border:2px solid;border-radius:22px;box-shadow:6px 6px #352d29}
+p {font-weight:600}
+h1 {font-size:clamp(28px,7vw,42px);line-height:1.12;margin:18px auto 32px;max-width:340px}
+.actions {display:flex;justify-content:center;gap:14px}
+.slot,button {width:92px;height:48px}
+button {border:2px solid #352d29;border-radius:12px;background:#fff;font:700 17px system-ui;color:inherit}
+#sim {background:#ffce61;cursor:pointer}
+#resultado {color:#345638;margin-bottom:0}
+</style>
+<main>
+<p>eu sou bom</p>
+<h1>Jeni, filho de Ronaldo?</h1>
+<div class="actions"><button id="sim">Sim</button><span class="slot"><button id="nao" aria-disabled="true" tabindex="-1">Não</button></span></div>
+<div id="resultado" role="status"></div>
+</main>
+<script>
+const sim = document.querySelector('#sim');
+const nao = document.querySelector('#nao');
+function fugir(event) {
+  const w = nao.offsetWidth, h = nao.offsetHeight;
+  const direita = Math.max(0, innerWidth - w - 8);
+  const baixo = Math.max(0, innerHeight - h - 8);
+  const x = event.clientX < innerWidth / 2 ? direita : 8;
+  const y = event.clientY < innerHeight / 2 ? baixo : 8;
+  Object.assign(nao.style, {position:'fixed', left:x+'px', top:y+'px'});
+}
+nao.addEventListener('pointerenter', fugir);
+nao.addEventListener('pointerdown', event => {event.preventDefault(); fugir(event)});
+nao.addEventListener('click', event => event.preventDefault());
+window.addEventListener('resize', () => nao.removeAttribute('style'));
+sim.addEventListener('click', () => {
+  document.querySelector('.actions').hidden = true;
+  document.querySelector('.actions').style.display = 'none';
+  document.querySelector('#resultado').innerHTML = '<strong>✓ Confirmado!</strong><p>KKKK, sabiamos</p>';
+});
+</script>
+</html>
